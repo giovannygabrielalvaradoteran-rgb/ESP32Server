@@ -20,15 +20,22 @@ RUN arduino-cli config init \
     && arduino-cli core update-index \
     && arduino-cli core install esp32:esp32
 
-RUN arduino-cli lib update-index \
-    && arduino-cli lib install "ESP32Servo" \
-    && arduino-cli lib install "DHT sensor library" "Adafruit Unified Sensor" \
-    && arduino-cli lib install "Adafruit BMP280 Library" \
-    && arduino-cli lib install "Adafruit GFX Library" "Adafruit SSD1306" \
-    && arduino-cli lib install "LiquidCrystal I2C" \
-    && arduino-cli lib install "Adafruit NeoPixel" \
-    && arduino-cli lib install "Adafruit VL53L0X" \
-    && arduino-cli lib install "MFRC522"
+RUN arduino-cli lib update-index || true; \
+    for lib in \
+      "ESP32Servo" \
+      "DHT sensor library" \
+      "Adafruit Unified Sensor" \
+      "Adafruit BMP280 Library" \
+      "Adafruit GFX Library" \
+      "Adafruit SSD1306" \
+      "LiquidCrystal I2C" \
+      "Adafruit NeoPixel" \
+      "Adafruit VL53L0X" \
+      "MFRC522"; \
+    do \
+      echo "=== Instalando: $lib ==="; \
+      arduino-cli lib install "$lib" || echo "FALLO EN: $lib"; \
+    done
 
 WORKDIR /app
 COPY package*.json ./
