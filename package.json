@@ -1,6 +1,7 @@
 {
-  "name": "render-api-server",
+  "name": "esp32-blockly-compiler",
   "version": "1.0.0",
+  "description": "Compilador Arduino/ESP32 con arduino-cli para Web Serial (esptool-js)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
